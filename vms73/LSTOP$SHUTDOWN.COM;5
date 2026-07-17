@@ -1,0 +1,20 @@
+$! LSTOP$SHUTDOWN.COM
+$! Keep the dangerous part separate and easy to audit.
+$!
+$! Suggested hardening:
+$!   - protect this file so only SYSTEM can modify it
+$!   - run listener under a dedicated privileged account or detached job
+$!   - optionally require an application-level shared secret before calling this
+$!
+$ SET NOON
+$ WRITE SYS$OUTPUT "Starting orderly OpenVMS shutdown..."
+$! Adjust answers/prompts to match your node policy.
+$! Interactive form:
+$!   @SYS$SYSTEM:SHUTDOWN
+$!
+$! Non-interactive example:
+$!   @SYS$SYSTEM:SHUTDOWN 0 00:01 "LSTOP requested shutdown"
+$!
+$! @SYS$SYSTEM:SHUTDOWN 0 00:01 "LSTOP"
+$ @SYS$SYSTEM:SHUTDOWN 0 SHUTDOWN YES NO LATER NO NONE
+$ EXIT

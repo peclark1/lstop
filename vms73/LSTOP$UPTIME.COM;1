@@ -1,0 +1,11 @@
+$! LSTOP$UPTIME.COM
+$! OpenVMS does not have a classic UNIX uptime command by default.
+$! This helper provides a useful first-cut approximation by showing time,
+$! startup-related info, and recent system summary.
+$ SET NOON
+$ WRITE SYS$OUTPUT "Current time:"
+$ SHOW TIME
+$ WRITE SYS$OUTPUT ""
+$ WRITE SYS$OUTPUT "System summary:"
+$ SHOW SYSTEM/NOPROCESS
+$ EXIT

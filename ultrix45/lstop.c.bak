@@ -1,0 +1,50 @@
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <stdio.h>
+
+#define PORT 8888  /* Choose your desired port */
+
+main()
+{
+    int s, ns, len;
+    struct sockaddr_in sin, from;
+    char *args[2];
+
+    if ((s = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
+        perror("socket");
+        exit(1);
+    }
+
+    sin.sin_family = AF_INET;
+    sin.sin_port = htons(PORT);
+    sin.sin_addr.s_addr = INADDR_ANY;
+
+    if (bind(s, &sin, sizeof(sin)) < 0) {
+        perror("bind");
+        exit(1);
+    }
+
+    printf("\r\n\r\nStarting automated shutdown listener on port 8888.\r\n\r\n");
+
+    listen(s, 5);
+
+    for (;;) {
+        len = sizeof(from);
+        if ((ns = accept(s, &from, &len)) < 0) {
+            perror("accept");
+            continue;
+        }
+
+        /* Message received, trigger shutdown */
+        printf("Shutdown signal received. Invoking script...\n");
+        close(ns);
+        close(s);
+
+        execl("/bin/sh", "sh", "/sd", (char *)0);
+        
+        /* execv only returns if it fails */
+        perror("execv");
+        exit(1);
+    }
+}
